@@ -62,7 +62,7 @@ public class Endereco {
 		sb.append("Complemento: " + getComplemento() + "\n");
 		sb.append("Cep: " + getCep() + "\n");
 		sb.append("Cidade: " + getCidade() + "\n");
-		sb.append("Estado" + getEstado() + "\n");
+		sb.append("Estado: " + getEstado() + "\n");
 		
 		return sb.toString();
 	}

@@ -27,6 +27,18 @@ public final class MemoryPessoas {
 		return MemoryPessoas.memoryPessoa.get(index);
 	}
 
+	public static void updatePessoa(Integer index, Pessoa pessoaAtualizada) {
+		if (index != null && index >= 0 && index < MemoryPessoas.memoryPessoa.size()) {
+			MemoryPessoas.memoryPessoa.set(index, pessoaAtualizada);
+		}
+	}
+
+	public static void removePessoa(Integer index) {
+		if (index != null && index >= 0 && index < MemoryPessoas.memoryPessoa.size()) {
+			MemoryPessoas.memoryPessoa.remove((int) index);
+		}
+	}
+
 	public static Integer getIndexPessoaStage() {
 		return indexPessoaStage;
 	}

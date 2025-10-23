@@ -28,7 +28,8 @@ public class FormController implements Initializable{
 	private Scene scene;
 	private Parent root;
 	
-	private String acaoTela = "created";
+    private String acaoTela = "created";
+    private Integer pessoaEditIndex = null;
 	
 	// componentes da tela
 	@FXML
@@ -78,8 +79,8 @@ public class FormController implements Initializable{
 		}
 	}
 	
-	private Boolean validaCamposObrigatorios() {
-		if (inpNome.getText().isBlank() || inpNome.getText().isEmpty()) {
+    private Boolean validaCamposObrigatorios() {
+        if (inpNome.getText() == null || inpNome.getText().isBlank()) {
 			Alert alerta = new Alert(AlertType.WARNING);
 			alerta.setTitle("Atenção!");
 			alerta.setHeaderText("Campos obrigatórios não foram preenchidos");
@@ -91,17 +92,18 @@ public class FormController implements Initializable{
 	}
 	
 	
-	public void salvarAction(ActionEvent event) {
-		if (acaoTela.equals("created")) {
-			created();
-			this.switchToList(event);
-		}
-		if (acaoTela.equals("edited")) {
-			edited();
-		}
-	}
+    public void salvarAction(ActionEvent event) {
+        if (acaoTela.equals("created")) {
+            created();
+            this.switchToList(event);
+        }
+        if (acaoTela.equals("edited")) {
+            edited();
+            this.switchToList(event);
+        }
+    }
 	
-	private void created() {
+    private void created() {
 		if (validaCamposObrigatorios()) {
 			// cria pessoa
 			Pessoa pessoa = new Pessoa(inpNome.getText());
@@ -136,8 +138,8 @@ public class FormController implements Initializable{
 			
 			pessoa.setContato(contato);
 			
-			// salva em memoria
-			MemoryPessoas.setPessoa(pessoa);
+            // salva em memoria
+            MemoryPessoas.setPessoa(pessoa);
 			
 			Alert alerta = new Alert(AlertType.CONFIRMATION);
 			alerta.setTitle("Sucesso!");
@@ -147,60 +149,81 @@ public class FormController implements Initializable{
 		
 	}
 	
-	private void edited() {
-		if (validaCamposObrigatorios()) {
-			// cria pessoa
-			Pessoa pessoa = new Pessoa(inpNome.getText());
-			pessoa.setSobrenome(inpSobrenome.getText());
-			
-			// cria contato
-			Contato contato = new Contato();
-			contato.setTelefoneFixo(inpTelefoneFixo.getText());
-			contato.setTelefoneCelular(inpTelefoneCelular.getText());
-			contato.setEmail(inpEmail.getText());
-			contato.setDescricao(inpObservacao.getText());
-			
-			// verifica se existe empresa
-			if (!inpEmpresa.getText().isEmpty()) {
-				// cria empresa
-				Empresa empresa = new Empresa();
-				empresa.setNome(inpEmpresa.getText());
-				contato.setEmpresa(empresa);
-			}
-			
-			// cria endereco
-			Endereco endereco = new Endereco();
-			endereco.setCep(inpCep.getText());
-			endereco.setRua(inpRua.getText());
-			endereco.setNumero(inpNumero.getText());
-			endereco.setComplemento(inpComplemento.getText());
-			endereco.setBairro(inpBairro.getText());
-			endereco.setCidade(inpCidade.getText());
-			endereco.setEstado(inpEstado.getText());
-			
-			contato.setEndereco(endereco);
-			
-			pessoa.setContato(contato);
-			
-			// salva em memoria
-			MemoryPessoas.setPessoa(pessoa);
-			
-			Alert alerta = new Alert(AlertType.CONFIRMATION);
-			alerta.setTitle("Sucesso!");
-			alerta.setHeaderText("Contato cadastrado com sucesso!");
-			alerta.show();			
-		}
-	}
+    private void edited() {
+        if (validaCamposObrigatorios()) {
+            // cria pessoa
+            Pessoa pessoa = new Pessoa(inpNome.getText());
+            pessoa.setSobrenome(inpSobrenome.getText());
+
+            // cria contato
+            Contato contato = new Contato();
+            contato.setTelefoneFixo(inpTelefoneFixo.getText());
+            contato.setTelefoneCelular(inpTelefoneCelular.getText());
+            contato.setEmail(inpEmail.getText());
+            contato.setDescricao(inpObservacao.getText());
+
+            // verifica se existe empresa
+            if (inpEmpresa.getText() != null && !inpEmpresa.getText().isEmpty()) {
+                // cria empresa
+                Empresa empresa = new Empresa();
+                empresa.setNome(inpEmpresa.getText());
+                contato.setEmpresa(empresa);
+            }
+
+            // cria endereco
+            Endereco endereco = new Endereco();
+            endereco.setCep(inpCep.getText());
+            endereco.setRua(inpRua.getText());
+            endereco.setNumero(inpNumero.getText());
+            endereco.setComplemento(inpComplemento.getText());
+            endereco.setBairro(inpBairro.getText());
+            endereco.setCidade(inpCidade.getText());
+            endereco.setEstado(inpEstado.getText());
+
+            contato.setEndereco(endereco);
+
+            pessoa.setContato(contato);
+
+            // atualiza em memoria
+            MemoryPessoas.updatePessoa(pessoaEditIndex, pessoa);
+
+            Alert alerta = new Alert(AlertType.CONFIRMATION);
+            alerta.setTitle("Sucesso!");
+            alerta.setHeaderText("Contato atualizado com sucesso!");
+            alerta.show();            
+        }
+    }
 
 	@Override
-	public void initialize(URL location, ResourceBundle resources) {
-		
-		if (MemoryPessoas.getIndexPessoaStage() != null) {
-			acaoTela = "edited";
-			Pessoa p = MemoryPessoas.getPessoa(MemoryPessoas.getIndexPessoaStage());
-			
-			inpNome.setText(p.getNome());
-		}
-		
-	}
+    public void initialize(URL location, ResourceBundle resources) {
+        if (MemoryPessoas.getIndexPessoaStage() != null) {
+            acaoTela = "edited";
+            pessoaEditIndex = MemoryPessoas.getIndexPessoaStage();
+            Pessoa p = MemoryPessoas.getPessoa(pessoaEditIndex);
+
+            inpNome.setText(p.getNome());
+            inpSobrenome.setText(p.getSobrenome());
+
+            // preenche com o primeiro contato, se existir
+            if (!p.getContatos().isEmpty()) {
+                Contato c = p.getContatos().get(0);
+                inpTelefoneFixo.setText(c.getTelefoneFixo());
+                inpTelefoneCelular.setText(c.getTelefoneCelular());
+                inpEmail.setText(c.getEmail());
+                inpObservacao.setText(c.getDescricao());
+                if (c.getEmpresa() != null) {
+                    inpEmpresa.setText(c.getEmpresa().getNome());
+                }
+                if (c.getEndereco() != null) {
+                    inpCep.setText(c.getEndereco().getCep());
+                    inpRua.setText(c.getEndereco().getRua());
+                    inpNumero.setText(c.getEndereco().getNumero());
+                    inpComplemento.setText(c.getEndereco().getComplemento());
+                    inpBairro.setText(c.getEndereco().getBairro());
+                    inpCidade.setText(c.getEndereco().getCidade());
+                    inpEstado.setText(c.getEndereco().getEstado());
+                }
+            }
+        }
+    }
 }
