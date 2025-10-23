@@ -9,9 +9,9 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="447.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.gui.ListController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="440.0" prefWidth="520.0" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="application.gui.ListController">
    <children>
-      <TableView fx:id="tabelaPessoas" layoutX="31.0" layoutY="109.0" prefHeight="277.0" prefWidth="390.0">
+      <TableView fx:id="tabelaPessoas" layoutX="31.0" layoutY="132.0" prefHeight="277.0" prefWidth="458.0">
         <columns>
           	<TableColumn editable="false" prefWidth="197.0" text="Nome">
           		<cellValueFactory>
@@ -25,16 +25,20 @@
           	</TableColumn>
         </columns>
       </TableView>
-      <Label alignment="TOP_CENTER" layoutX="109.0" layoutY="23.0" prefHeight="16.0" prefWidth="249.0" text="Agenda de Contatos" textFill="#e1150e">
+      <Label alignment="TOP_CENTER" layoutX="136.0" layoutY="23.0" prefHeight="16.0" prefWidth="249.0" text="Agenda de Contatos" textFill="#e1150e">
          <font>
             <Font size="18.0" />
          </font>
       </Label>
-      <Button layoutX="97.0" layoutY="71.0" mnemonicParsing="false" onAction="#switchToForm" prefHeight="24.0" prefWidth="123.0" style="-fx-background-color: green;" text="Novo Contato" textFill="#fcf7f7" />
-      <Button layoutX="233.0" layoutY="71.0" mnemonicParsing="false" onAction="#editaPessoa" prefHeight="24.0" prefWidth="123.0" style="-fx-background-color: orange;" text="Editar Contato" textFill="#f8f3f3">
+      <Button fx:id="btnNovo" layoutX="31.0" layoutY="71.0" mnemonicParsing="false" onAction="#switchToForm" prefHeight="24.0" prefWidth="140.0" style="-fx-background-color: green;" text="Novo Contato" textFill="#fcf7f7" />
+      <Button fx:id="btnEditar" layoutX="181.0" layoutY="71.0" mnemonicParsing="false" onAction="#editaPessoa" prefHeight="24.0" prefWidth="140.0" style="-fx-background-color: orange;" text="Editar Contato" textFill="#f8f3f3">
          <effect>
             <Glow />
          </effect>
       </Button>
+      <Button fx:id="btnExcluir" layoutX="331.0" layoutY="71.0" mnemonicParsing="false" onAction="#excluirPessoa" prefHeight="24.0" prefWidth="140.0" style="-fx-background-color: #cc0000;" text="Excluir Contato" textFill="#ffffff" />
+      <Label layoutX="31.0" layoutY="104.0" text="Buscar:" />
+      <Label fx:id="lblTotal" layoutX="429.0" layoutY="104.0" text="Total: 0" />
+      <TextField fx:id="inpFiltro" layoutX="82.0" layoutY="100.0" prefWidth="270.0" promptText="nome ou sobrenome" />
    </children>
 </Pane>
